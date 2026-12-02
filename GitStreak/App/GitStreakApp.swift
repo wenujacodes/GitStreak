@@ -74,6 +74,8 @@ struct GitStreakApp: App {
             if !hasCompletedOnboarding {
                 CommandGroup(replacing: .appSettings) { }
             }
+            // GitStreak has one main window: remove File > New Window (Cmd+N).
+            CommandGroup(replacing: .newItem) { }
             CommandGroup(replacing: .appInfo) {
                 Button("About GitStreak") {
                     showAboutPanel()
