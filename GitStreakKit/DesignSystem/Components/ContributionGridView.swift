@@ -301,7 +301,7 @@ public struct ContributionDayLabelsView: View {
     /// Row 4 (index 4): Thursday -> hidden / blank
     /// Row 5 (index 5): Friday -> "F"
     /// Row 6 (index 6): Saturday -> hidden / blank
-    public static let dayLabels: [String?] = [
+    nonisolated public static let dayLabels: [String?] = [  // constant: readable off the main actor (Xcode 16 tests)
         nil,  // Sunday (Row 0)
         "M",  // Monday (Row 1)
         nil,  // Tuesday (Row 2)
