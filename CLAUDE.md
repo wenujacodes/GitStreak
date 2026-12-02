@@ -30,6 +30,7 @@ make test       # run unit tests
 make run        # install to /Applications, register widget, launch
 make check-widget
 ```
+- CI (`.github/workflows/ci.yml`) fails if the committed `.xcodeproj` differs from `make generate`, so commit the regenerated project with any `project.yml` change.
 - If `xcode-select` still points at the Command Line Tools, prefix commands with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
 - All tests are safe to run on a developer Mac: during tests the Keychain is in-memory, token defaults use a separate `com.gitstreak.tests` suite, and `SharedContainer.url` points to a temporary folder.
 
@@ -61,7 +62,7 @@ Items 1–5 shipped in **1.2.0** (PR #31), released with a new Sparkle key, so 1
    - ~~README docs~~ **Done (PR #30):** background mode, launch at login, Keychain dialog, token scopes.
    - `EntitlementManager` always Pro.
    - Main app unsandboxed; ad-hoc signing.
-   - No CI.
+   - ~~No CI~~ **Done:** `.github/workflows/ci.yml` checks the `.xcodeproj` matches `project.yml`, then runs `make test` on macos-15 (Xcode 16) and macos-26, on every PR and push to `main`.
    - Little test coverage outside streak logic.
 7. Ideas (optional): widget hint when data is stale (e.g. app not running or token denied).
 

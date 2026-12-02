@@ -6,6 +6,8 @@
 
 ### **Make your coding habit visible on your macOS desktop.**
 
+[![CI](https://github.com/wenujacodes/GitStreak/actions/workflows/ci.yml/badge.svg)](https://github.com/wenujacodes/GitStreak/actions/workflows/ci.yml)
+
 A native macOS application & WidgetKit engine bringing your GitHub contribution matrix, active streaks, pull requests, and open issues directly to your desktop wallpaper.
 <br/>
 

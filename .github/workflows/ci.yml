@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    # macos-15 (Xcode 16) is the oldest supported macOS that GitHub still hosts;
+    # macos-26 covers the current Xcode. The deployment target is macOS 14.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: command -v xcodegen || brew install xcodegen
+
+      # project.yml is the source of truth: the committed .xcodeproj must match it.
+      - name: Check the Xcode project matches project.yml
+        run: |
+          make generate
+          if ! git diff --exit-code -- GitStreak.xcodeproj; then
+            echo "::error::GitStreak.xcodeproj is out of date. Run 'make generate' and commit the result."
+            exit 1
+          fi
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: build/SourcePackages
+          key: spm-${{ matrix.os }}-${{ hashFiles('project.yml') }}
+          restore-keys: spm-${{ matrix.os }}-
+
+      # Builds the app, widget extension and framework, then runs the unit tests.
+      - name: Build and test
+        run: set -o pipefail && make test 2>&1 | tee xcodebuild.log
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: |
+            build/Logs/Test/*.xcresult
+            xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7
