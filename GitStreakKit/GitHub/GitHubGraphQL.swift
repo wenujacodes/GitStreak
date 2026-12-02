@@ -35,9 +35,9 @@ public struct GitHubGraphQL {
           prAssigned: search(query: "type:pr assignee:\(cleanUsername) is:open", type: ISSUE) { issueCount }
           prMentioned: search(query: "type:pr involves:\(cleanUsername) is:open", type: ISSUE) { issueCount }
           prReviewRequested: search(query: "type:pr review-requested:\(cleanUsername) is:open", type: ISSUE) { issueCount }
-          issuesAllCreated: search(query: "type:issue author:\(cleanUsername)", type: ISSUE) { issueCount }
-          issuesOpen: search(query: "type:issue author:\(cleanUsername) is:open", type: ISSUE) { issueCount }
-          issuesAssigned: search(query: "type:issue assignee:\(cleanUsername) is:open", type: ISSUE) { issueCount }
+          issuesAllCreated: search(query: "\(IssueWidgetFilter.allCreated.searchQuery(username: cleanUsername))", type: ISSUE) { issueCount }
+          issuesOpen: search(query: "\(IssueWidgetFilter.openCreated.searchQuery(username: cleanUsername))", type: ISSUE) { issueCount }
+          issuesAssigned: search(query: "\(IssueWidgetFilter.assigned.searchQuery(username: cleanUsername))", type: ISSUE) { issueCount }
         }
         """
     }
