@@ -28,6 +28,15 @@ public struct IssuesSmallWidgetView: View {
         return UserPreferences.shared.issueWidgetFilter
     }
 
+    /// With data, a click opens these issues on github.com; otherwise it opens the app
+    /// (to sign in or sync).
+    private var clickURL: URL {
+        if case .loaded = entry.state, entry.contributionData != nil {
+            return AppLink.issues(activeFilter).url
+        }
+        return AppLink.open
+    }
+
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             switch entry.state {
@@ -96,6 +105,7 @@ public struct IssuesSmallWidgetView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .widgetURL(clickURL)
         .background(widgetGradient)
         .containerBackground(for: .widget) {
             widgetGradient
