@@ -11,6 +11,7 @@ Native macOS app + WidgetKit extension that shows a user's GitHub contribution g
 - Swift 6.0 with strict concurrency, SwiftUI, WidgetKit, Security (Keychain), Sparkle 2.6
 - GitHub GraphQL API v4; OAuth device flow (client ID in `OAuthService.swift`) or a personal access token
 - XcodeGen (`project.yml` is the source of truth, so don't hand-edit `.xcodeproj`), Make, `create-dmg`
+- App icon: `GitStreak/AppIcon.icon` (Icon Composer), used by the app and the widget. Xcode 26+ is required to build it; it also generates `AppIcon.icns` for macOS 14/15. Export `images/app-icon.png` (README) with Icon Composer's `ictool` (`--platform macOS --rendition Default --width 256 --height 256 --scale 2`).
 - Ad-hoc signed (`CODE_SIGN_IDENTITY="-"`), distributed via GitHub Releases + Sparkle appcast
 
 ## Layout

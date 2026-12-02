@@ -1,0 +1,106 @@
+{
+  "fill-specializations" : [
+    {
+      "value" : {
+        "solid" : "srgb:0.98824,0.63922,0.16863,1.00000"
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "solid" : "srgb:0.98824,0.63922,0.16863,1.00000"
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "reye.svg",
+          "name" : "reye",
+          "position" : {
+            "scale" : 2.13,
+            "translation-in-points" : [
+              104.47905248024847,
+              106.3278281908008
+            ]
+          }
+        },
+        {
+          "image-name" : "leye.svg",
+          "name" : "leye",
+          "position" : {
+            "scale" : 2.13,
+            "translation-in-points" : [
+              -103.76471788332128,
+              106.6993364977011
+            ]
+          }
+        }
+      ],
+      "name" : "Eyes",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    },
+    {
+      "layers" : [
+        {
+          "image-name" : "noseCurve.svg",
+          "name" : "noseCurve",
+          "position" : {
+            "scale" : 2.13,
+            "translation-in-points" : [
+              -0.2975264076496842,
+              106.3368417527638
+            ]
+          }
+        }
+      ],
+      "name" : "Nose",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    },
+    {
+      "layers" : [
+        {
+          "image-name" : "dsCurve.svg",
+          "name" : "dsCurve",
+          "position" : {
+            "scale" : 2.13,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "name" : "Face",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

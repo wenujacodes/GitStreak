@@ -69,6 +69,7 @@ targets:
         excludes:
           - "**/.DS_Store"
           - "Info.plist"
+      - path: GitStreak/AppIcon.icon  # same Icon Composer icon as the app
     dependencies:
       - target: GitStreakKit
         link: true
