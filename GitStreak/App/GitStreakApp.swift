@@ -47,6 +47,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return !BackgroundController.shared.showApp()
     }
 
+    /// A widget was clicked (it opens `gitstreak://open`): show the window,
+    /// even when the app was running in the background without one.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard urls.contains(where: AppLink.isAppLink) else { return }
+        BackgroundController.shared.showApp()
+    }
+
     /// Keep running after the window closes so widgets stay fresh,
     /// unless onboarding isn't finished yet (nothing to refresh).
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -123,6 +130,9 @@ struct ContentView: View {
             }
         }
         .animation(.easeInOut(duration: 0.45), value: hasCompletedOnboarding)
+        // A widget click (gitstreak://open) goes to this window if it exists, instead of
+        // SwiftUI opening a new window for every click. With no window, SwiftUI opens one.
+        .handlesExternalEvents(preferring: [AppLink.scheme], allowing: ["*"])
         .onAppear {
             // Lets the app delegate open a window again after this one was closed.
             let openWindow = openWindow
