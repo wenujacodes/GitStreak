@@ -8,6 +8,7 @@ struct PullRequestsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: GitStreakTimelineProvider()) { entry in
             PullRequestsSmallWidgetView(entry: entry)
+                .widgetURL(AppLink.open)
         }
         .configurationDisplayName("Pull Requests")
         .description("Shows an overview of your created, assigned, mentioned, or review-requested pull requests on GitHub.")

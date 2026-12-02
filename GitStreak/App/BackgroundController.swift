@@ -103,7 +103,8 @@ final class BackgroundController {
         window.identifier?.rawValue.hasPrefix(ContentView.windowID) == true
     }
 
-    private func hideDockIconIfNoWindows() {
+    /// Back to running in the background (no Dock icon) when no window is open.
+    func hideDockIconIfNoWindows() {
         guard UserPreferences.shared.hasCompletedOnboarding else { return }
         let hasVisibleWindow = NSApp.windows.contains { $0.isVisible && $0.canBecomeMain }
         if !hasVisibleWindow {

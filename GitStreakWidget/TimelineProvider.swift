@@ -10,19 +10,26 @@ struct GitStreakTimelineProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (GitStreakEntry) -> Void) {
+        completion(snapshotEntry())
+    }
+
+    /// The widget gallery preview: sample data until an account is added.
+    func snapshotEntry() -> GitStreakEntry {
         let entry = createEntry()
         if case .noUser = entry.state {
-            completion(GitStreakEntry.placeholder)
-        } else {
-            completion(entry)
+            return GitStreakEntry.placeholder
         }
+        return entry
     }
 
     /// The widget never calls GitHub itself. The app fetches in the background and writes
     /// the shared cache, then reloads the widgets; here we only read that cache.
     func getTimeline(in context: Context, completion: @escaping (Timeline<GitStreakEntry>) -> Void) {
-        let entry = createEntry()
+        completion(Timeline(entries: [createEntry()], policy: .after(Self.nextUpdate())))
+    }
 
+    /// Every 5 minutes, and just after midnight so "today" rolls over.
+    static func nextUpdate() -> Date {
         let now = Date()
         let fiveMinutesLater = Calendar.current.date(byAdding: .minute, value: 5, to: now) ?? now.addingTimeInterval(300)
         let nextMidnight = Calendar.current.nextDate(
@@ -31,11 +38,10 @@ struct GitStreakTimelineProvider: TimelineProvider {
             matchingPolicy: .nextTime
         ) ?? fiveMinutesLater
 
-        let nextUpdate = min(fiveMinutesLater, nextMidnight)
-        completion(Timeline(entries: [entry], policy: .after(nextUpdate)))
+        return min(fiveMinutesLater, nextMidnight)
     }
 
-    private func createEntry() -> GitStreakEntry {
+    func createEntry() -> GitStreakEntry {
         let cacheManager = CacheManager()
         let cache = cacheManager.load()
 

@@ -16,8 +16,11 @@ public struct IssuesSmallWidgetView: View {
         )
     }
 
-    public init(entry: GitStreakEntry) {
+    var clickAction: IssuesWidgetClickAction
+
+    public init(entry: GitStreakEntry, clickAction: IssuesWidgetClickAction = .openGitHub) {
         self.entry = entry
+        self.clickAction = clickAction
     }
 
     private var activeFilter: IssueWidgetFilter {
@@ -26,6 +29,14 @@ public struct IssuesSmallWidgetView: View {
             return filter
         }
         return UserPreferences.shared.issueWidgetFilter
+    }
+
+    /// Per the widget's "When Clicked" setting: these issues on github.com, or the app.
+    /// Without data (signed out, not synced) a click always opens the app.
+    private var clickURL: URL {
+        var hasData = false
+        if case .loaded = entry.state, entry.contributionData != nil { hasData = true }
+        return clickAction.link(filter: activeFilter, hasData: hasData).url
     }
 
     public var body: some View {
@@ -96,6 +107,7 @@ public struct IssuesSmallWidgetView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .widgetURL(clickURL)
         .background(widgetGradient)
         .containerBackground(for: .widget) {
             widgetGradient

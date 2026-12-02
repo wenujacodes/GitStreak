@@ -6,11 +6,13 @@ Native macOS app + WidgetKit extension that shows a user's GitHub contribution g
 - **Discuss every change with the maintainer before making it.** Investigate and propose first; edit code only after approval.
 - Tackle the issues below **one at a time**, carefully. Verify each fix before moving on.
 - The app was built on macOS 27; it must also work on **macOS 14/15** (deployment target is 14.0). Test against older macOS behavior.
+- It must also **build with Xcode 16** (Swift 6.0). Xcode 16's compiler is stricter: keep SwiftUI `body` expressions small, and mark constants on SwiftUI views `nonisolated` if tests read them.
 
 ## Stack
 - Swift 6.0 with strict concurrency, SwiftUI, WidgetKit, Security (Keychain), Sparkle 2.6
 - GitHub GraphQL API v4; OAuth device flow (client ID in `OAuthService.swift`) or a personal access token
 - XcodeGen (`project.yml` is the source of truth, so don't hand-edit `.xcodeproj`), Make, `create-dmg`
+- App icon: `GitStreak/AppIcon.icon` (Icon Composer), used by the app and the widget. Xcode 26+ builds it (Liquid Glass, plus `AppIcon.icns` for macOS 14/15). Xcode 16 can't read `.icon`, so both `Assets.xcassets/AppIcon.appiconset` folders hold a PNG fallback of the same name, which it uses instead (verified on Xcode 16.0 and 16.4). After changing the `.icon`, run `make icons` (Xcode 26+): it regenerates the fallback and `images/app-icon.png` (README).
 - Ad-hoc signed (`CODE_SIGN_IDENTITY="-"`), distributed via GitHub Releases + Sparkle appcast
 
 ## Layout

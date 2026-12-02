@@ -1,4 +1,4 @@
-.PHONY: all generate build test run clean check-widget register-widget unregister-build-copies release dmg
+.PHONY: all generate build test run clean check-widget register-widget unregister-build-copies release dmg icons
 
 PROJECT_NAME = GitStreak
 SCHEME = GitStreak
@@ -66,6 +66,15 @@ run: register-widget
 # Check if the widget is registered (only /Applications should be listed)
 check-widget:
 	pluginkit -m -A -D -v -p com.apple.widgetkit-extension 2>/dev/null | grep -i $(PROJECT_NAME) || echo "Widget check completed."
+
+# After changing GitStreak/AppIcon.icon (needs Xcode 26+): regenerate the PNG fallback
+# used by Xcode < 26 (app + widget) and the README icon.
+ICTOOL = $(shell xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool
+icons: build
+	swift scripts/make_icon_fallback.swift $(BUILD_DIR)/Build/Products/$(CONFIG)/$(PROJECT_NAME).app \
+		GitStreak/Assets.xcassets/AppIcon.appiconset GitStreakWidget/Assets.xcassets/AppIcon.appiconset
+	"$(ICTOOL)" GitStreak/AppIcon.icon --export-image --output-file images/app-icon.png \
+		--platform macOS --rendition Default --width 256 --height 256 --scale 2
 
 # Package DMG installer and Sparkle ZIP release artifacts
 release:

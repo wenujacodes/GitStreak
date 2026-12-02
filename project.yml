@@ -52,6 +52,9 @@ targets:
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleIconName: "AppIcon"
         CFBundleIconFile: "AppIcon"
+        CFBundleURLTypes:  # widgets open gitstreak://open when clicked (AppLink)
+          - CFBundleURLName: com.gitstreak.GitStreak
+            CFBundleURLSchemes: [gitstreak]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gitstreak.GitStreak
@@ -66,6 +69,7 @@ targets:
         excludes:
           - "**/.DS_Store"
           - "Info.plist"
+      - path: GitStreak/AppIcon.icon  # same Icon Composer icon as the app
     dependencies:
       - target: GitStreakKit
         link: true

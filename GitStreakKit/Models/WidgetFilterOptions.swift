@@ -53,4 +53,38 @@ public enum IssueWidgetFilter: String, Codable, CaseIterable, Sendable {
         case .assigned: return "Assigned Issues"
         }
     }
+
+    /// The GitHub search the widget counts. The same query opens on github.com,
+    /// so the page lists exactly the issues behind the number.
+    public func searchQuery(username: String) -> String {
+        switch self {
+        case .allCreated: return "type:issue author:\(username)"
+        case .openCreated: return "type:issue author:\(username) is:open"
+        case .assigned: return "type:issue assignee:\(username) is:open"
+        }
+    }
+
+    /// github.com search results for `searchQuery`. Works signed out too (public issues).
+    public func searchURL(username: String) -> URL {
+        var components = URLComponents(string: "https://github.com/search")!
+        components.queryItems = [
+            URLQueryItem(name: "q", value: searchQuery(username: username)),
+            URLQueryItem(name: "type", value: "issues"),
+        ]
+        return components.url!
+    }
+}
+
+/// What clicking the Issues widget does. Chosen per widget with Edit Widget.
+public enum IssuesWidgetClickAction: String, CaseIterable, Sendable {
+    /// Open the issues behind the number on github.com, in the default browser.
+    case openGitHub = "open_github"
+    /// Open the GitStreak window.
+    case openApp = "open_app"
+
+    /// Without data yet (signed out, not synced) every click opens the app.
+    public func link(filter: IssueWidgetFilter, hasData: Bool) -> AppLink {
+        guard hasData, self == .openGitHub else { return .openApp }
+        return .issues(filter)
+    }
 }
