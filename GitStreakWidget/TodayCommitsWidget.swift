@@ -8,6 +8,7 @@ struct TodayCommitsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: GitStreakTimelineProvider()) { entry in
             TodaySmallWidgetView(entry: entry)
+                .widgetURL(AppLink.open)
         }
         .configurationDisplayName("Today's Commits")
         .description("Display your GitHub commits for today.")

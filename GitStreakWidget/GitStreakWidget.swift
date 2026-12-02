@@ -8,6 +8,7 @@ struct GitStreakWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: GitStreakTimelineProvider()) { entry in
             GitStreakWidgetEntryView(entry: entry)
+                .widgetURL(AppLink.open)
         }
         .configurationDisplayName("GitStreak Matrix")
         .description("Your GitHub contribution streak at a glance.")

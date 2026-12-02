@@ -22,6 +22,7 @@
 		354FD26C5C78342905525F7A /* StreakWeekTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82B896AD5C558BCC394965A7 /* StreakWeekTests.swift */; };
 		362660B3988EB43C5D404463 /* ContributionGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CD859B7A2F6787E8EB36031 /* ContributionGridView.swift */; };
 		39CE3FE185EEC7C9963BFCEC /* UserActivityStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCCF2F62561C225AD563D24F /* UserActivityStats.swift */; };
+		3B7B98AE0B91DCBC5FB65F3A /* AppLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6102021149903AD30989BC5E /* AppLinkTests.swift */; };
 		417DA2BD205AB2358207B8FC /* WidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8C09243F59CA6BA15CAA8C /* WidgetEntry.swift */; };
 		432CDB749930AB5BB4B3F62E /* MockContributions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E0894261130670C38CB0A9A /* MockContributions.swift */; };
 		473B0FCE96AC27583C68E6CD /* RadarComboMediumWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BE1654DB63243B5FDD739B9 /* RadarComboMediumWidgetView.swift */; };
@@ -62,6 +63,7 @@
 		9F9288E63399B587E818EE58 /* StreakHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFAEF21E2ADAFFCDDBC4B16 /* StreakHistory.swift */; };
 		A060822F6E050013C824AD66 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6873A1FA19662F1729B8EAE2 /* SwiftUI.framework */; };
 		A1B66F38E12D31AC1A2CBF32 /* StreakNotificationPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A0DAA2EB40B9424B704299 /* StreakNotificationPlannerTests.swift */; };
+		A6B97BBDA8942FBE7F2BC726 /* AppLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 520D85D3E968D2523155CA1F /* AppLink.swift */; };
 		A9217554AEF1E7D0FD496A91 /* StreakBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AADFAFD41C6B51213D0F4B9 /* StreakBadgeView.swift */; };
 		AC3921266C4553180614B7A9 /* MockContributionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC2B3844154C1566A00CB2B /* MockContributionsTests.swift */; };
 		ACF577C0FE4E93B34DF4F8E0 /* GitStreakKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 65A5CF76584D2ACD1625D318 /* GitStreakKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -182,6 +184,7 @@
 		46F0BDD2483BBC916940836A /* StreakHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakHistoryTests.swift; sourceTree = "<group>"; };
 		4B10A56901D0ABFBADAF8CFB /* MediumWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediumWidgetView.swift; sourceTree = "<group>"; };
 		4E633D348A8909B8AFC65838 /* GraphQLResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphQLResponse.swift; sourceTree = "<group>"; };
+		520D85D3E968D2523155CA1F /* AppLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLink.swift; sourceTree = "<group>"; };
 		5343E61DCD99DD8A7FEEA767 /* GitStreakTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GitStreakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		586BE7145FB99D0B7A742C6F /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		5AFA792EACB9AB76E2FF3A48 /* GitHubUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubUser.swift; sourceTree = "<group>"; };
@@ -189,6 +192,7 @@
 		5BE1654DB63243B5FDD739B9 /* RadarComboMediumWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarComboMediumWidgetView.swift; sourceTree = "<group>"; };
 		5C27AC1E165BD2F456F257CA /* ThemePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePickerView.swift; sourceTree = "<group>"; };
 		5CD859B7A2F6787E8EB36031 /* ContributionGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContributionGridView.swift; sourceTree = "<group>"; };
+		6102021149903AD30989BC5E /* AppLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLinkTests.swift; sourceTree = "<group>"; };
 		621931A41A474374B095FE2F /* ContributionGridViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContributionGridViewTests.swift; sourceTree = "<group>"; };
 		64764049799B71EC83B143ED /* TimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineProvider.swift; sourceTree = "<group>"; };
 		65A5CF76584D2ACD1625D318 /* GitStreakKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = GitStreakKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -358,6 +362,7 @@
 		3845441974BDBC2D2958F994 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				520D85D3E968D2523155CA1F /* AppLink.swift */,
 				36E9F223A53FEBAF3E765476 /* ContributionService.swift */,
 				F0A0637D9EF1FEFBAF6204C3 /* EntitlementService.swift */,
 				FB3BA3994A68BA6B2FDC0D95 /* KeychainService.swift */,
@@ -373,6 +378,7 @@
 		4502308C2FA9860996FD2685 /* GitStreakTests */ = {
 			isa = PBXGroup;
 			children = (
+				6102021149903AD30989BC5E /* AppLinkTests.swift */,
 				29BCB24E799E16B466DEFAC0 /* CacheManagerTests.swift */,
 				621931A41A474374B095FE2F /* ContributionGridViewTests.swift */,
 				3B1ECE75B88C746BE937FC50 /* GraphQLResponseTests.swift */,
@@ -707,6 +713,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3B7B98AE0B91DCBC5FB65F3A /* AppLinkTests.swift in Sources */,
 				09CB943A168A9BF2F58B9785 /* CacheManagerTests.swift in Sources */,
 				1BE3D5536C492D06D6339BC0 /* ContributionGridViewTests.swift in Sources */,
 				5DFF37B59EB8DE2BF2E8D649 /* GraphQLResponseTests.swift in Sources */,
@@ -727,6 +734,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				75EA2EEAAC924B74D5883757 /* ActivityRadarChartView.swift in Sources */,
+				A6B97BBDA8942FBE7F2BC726 /* AppLink.swift in Sources */,
 				86B96D17117E5C7442AE9F26 /* AvatarView.swift in Sources */,
 				DB5DC60C4A95AB99DEFD6DA9 /* CacheManager.swift in Sources */,
 				B5014DA45E10A0E82506E4EF /* ContributionData.swift in Sources */,
