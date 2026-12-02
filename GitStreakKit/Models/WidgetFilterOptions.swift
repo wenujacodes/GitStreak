@@ -74,3 +74,17 @@ public enum IssueWidgetFilter: String, Codable, CaseIterable, Sendable {
         return components.url!
     }
 }
+
+/// What clicking the Issues widget does. Chosen per widget with Edit Widget.
+public enum IssuesWidgetClickAction: String, CaseIterable, Sendable {
+    /// Open the issues behind the number on github.com, in the default browser.
+    case openGitHub = "open_github"
+    /// Open the GitStreak window.
+    case openApp = "open_app"
+
+    /// Without data yet (signed out, not synced) every click opens the app.
+    public func link(filter: IssueWidgetFilter, hasData: Bool) -> AppLink {
+        guard hasData, self == .openGitHub else { return .openApp }
+        return .issues(filter)
+    }
+}

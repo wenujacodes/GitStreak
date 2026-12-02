@@ -50,4 +50,12 @@ final class AppLinkTests: XCTestCase {
         XCTAssertTrue(query.contains(#"issuesOpen: search(query: "type:issue author:octocat is:open", type: ISSUE)"#))
         XCTAssertTrue(query.contains(#"issuesAssigned: search(query: "type:issue assignee:octocat is:open", type: ISSUE)"#))
     }
+
+    func testIssuesWidgetClickAction() {
+        XCTAssertEqual(IssuesWidgetClickAction.openGitHub.link(filter: .assigned, hasData: true), .issues(.assigned))
+        XCTAssertEqual(IssuesWidgetClickAction.openApp.link(filter: .assigned, hasData: true), .openApp)
+        // Without data there is nothing to show on GitHub yet: open the app to sign in or sync.
+        XCTAssertEqual(IssuesWidgetClickAction.openGitHub.link(filter: .assigned, hasData: false), .openApp)
+        XCTAssertEqual(IssuesWidgetClickAction.openApp.link(filter: .allCreated, hasData: false), .openApp)
+    }
 }

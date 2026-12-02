@@ -16,8 +16,11 @@ public struct IssuesSmallWidgetView: View {
         )
     }
 
-    public init(entry: GitStreakEntry) {
+    var clickAction: IssuesWidgetClickAction
+
+    public init(entry: GitStreakEntry, clickAction: IssuesWidgetClickAction = .openGitHub) {
         self.entry = entry
+        self.clickAction = clickAction
     }
 
     private var activeFilter: IssueWidgetFilter {
@@ -28,13 +31,12 @@ public struct IssuesSmallWidgetView: View {
         return UserPreferences.shared.issueWidgetFilter
     }
 
-    /// With data, a click opens these issues on github.com; otherwise it opens the app
-    /// (to sign in or sync).
+    /// Per the widget's "When Clicked" setting: these issues on github.com, or the app.
+    /// Without data (signed out, not synced) a click always opens the app.
     private var clickURL: URL {
-        if case .loaded = entry.state, entry.contributionData != nil {
-            return AppLink.issues(activeFilter).url
-        }
-        return AppLink.open
+        var hasData = false
+        if case .loaded = entry.state, entry.contributionData != nil { hasData = true }
+        return clickAction.link(filter: activeFilter, hasData: hasData).url
     }
 
     public var body: some View {
