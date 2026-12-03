@@ -33,6 +33,8 @@ A native macOS application & WidgetKit engine bringing your GitHub contribution 
 ### Native Desktop Wallpaper Widgets
 * **Pull Requests Widget**: Real-time tracker for PRs created, assigned, mentioned, or review requested.
 * **Issues Widget**: Live metrics for open and assigned GitHub issues with custom filters.
+  Click it to open those issues on GitHub in your browser, or choose **Open GitStreak** instead (right-click the widget → **Edit Widget** → **When Clicked**).
+* **Click any widget** to open GitStreak.
 
 ### Streak Notifications
 * **Streak at Risk**: A reminder at 6 PM (adjustable) if you haven't contributed yet today, with a "Remind Me in 1 Hour" button, plus a last call at 11 PM.
@@ -56,8 +58,8 @@ A native macOS application & WidgetKit engine bringing your GitHub contribution 
 
 ### Option 1: Direct Download
 
-1. Download the latest release disk image: [**GitStreak-v1.4.3.dmg**](https://github.com/wenujacodes/GitStreak/releases/latest/download/GitStreak-v1.4.3.dmg)
-2. Open `GitStreak-v1.4.3.dmg` and **drag `GitStreak.app` into the `Applications` folder shortcut** inside the installer window.
+1. Download the latest release disk image: [**GitStreak-v1.5.0.dmg**](https://github.com/wenujacodes/GitStreak/releases/latest/download/GitStreak-v1.5.0.dmg)
+2. Open `GitStreak-v1.5.0.dmg` and **drag `GitStreak.app` into the `Applications` folder shortcut** inside the installer window.
 3. Launch **GitStreak** from your `/Applications` folder!
 
 > [!IMPORTANT]

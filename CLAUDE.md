@@ -22,7 +22,7 @@ Native macOS app + WidgetKit extension that shows a user's GitHub contribution g
 | `GitStreakWidget/` | Widget extension (7 widgets sharing `GitStreakTimelineProvider`). **Sandboxed.** |
 | `GitStreakKit/` | Shared framework: `GitHub/` (API client, GraphQL, OAuth, models), `Services/` (ContributionService, StreakCalculator, TokenStorage, KeychainService), `Data/` (CacheManager, SharedContainer, UserPreferences), `DesignSystem/` |
 | `GitStreakTests/` | XCTest unit tests (~40) |
-| `scripts/` | `package_release.sh` (DMG + Sparkle zip), `update_appcast.py` |
+| `scripts/` | `publish_release.sh` (build, sign, publish), `package_release.sh` (DMG + Sparkle zip), `update_appcast.py`, `release_notes/`, `make_icon_fallback.swift` |
 
 ## Commands
 ```bash
@@ -32,6 +32,7 @@ make test       # run unit tests
 make run        # install to /Applications, register widget, launch
 make check-widget
 ```
+- Release (only on the Mac holding the Sparkle private key, i.e. the maintainer's): bump `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` in `project.yml`, update the README download link, add `scripts/release_notes/<version>.md` (GitHub release) and `.html` (in-app update notes), merge to `main`, then run `./scripts/publish_release.sh` (try `--dry-run` first). It refuses to run if the local key doesn't match `SUPublicEDKey`: an update signed with another key is rejected by every installed copy.
 - If `xcode-select` still points at the Command Line Tools, prefix commands with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
 - All tests are safe to run on a developer Mac: during tests the Keychain is in-memory, token defaults use a separate `com.gitstreak.tests` suite, and `SharedContainer.url` points to a temporary folder.
 
