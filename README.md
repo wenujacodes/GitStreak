@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="images/app-icon.png" width="128" height="128" alt="GitStreak Icon" />
+<img src="images/app-icon.webp" width="128" height="128" alt="GitStreak Icon" />
 
 # GitStreak 
 
@@ -17,14 +17,14 @@ A native macOS application & WidgetKit engine bringing your GitHub contribution 
 ### Application
 | Dark Mode | Light Mode|
 | :---: | :---: |
-| ![GitStreak App Dark Mode](images/app-dark-mode.png) | ![GitStreak App Light Mode](images/app-light-mode.png) |
+| ![GitStreak App Dark Mode](images/app-dark-mode.webp) | ![GitStreak App Light Mode](images/app-light-mode.webp) |
 
 <br/>
 
 ### Widgets
 | Dark Mode Widgets | Light Mode Widgets |
 | :---: | :---: |
-| ![GitStreak Widgets Dark Mode](images/dark-mode.png) | ![GitStreak Widgets Light Mode](images/light-mode.png) |
+| ![GitStreak Widgets Dark Mode](images/dark-mode.webp) | ![GitStreak Widgets Light Mode](images/light-mode.webp) |
 
 ---
 
