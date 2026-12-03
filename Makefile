@@ -68,13 +68,14 @@ check-widget:
 	pluginkit -m -A -D -v -p com.apple.widgetkit-extension 2>/dev/null | grep -i $(PROJECT_NAME) || echo "Widget check completed."
 
 # After changing GitStreak/AppIcon.icon (needs Xcode 26+): regenerate the PNG fallback
-# used by Xcode < 26 (app + widget) and the README icon.
+# used by Xcode < 26 (app + widget) and the README icon (WebP, needs `brew install webp`).
 ICTOOL = $(shell xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool
 icons: build
 	swift scripts/make_icon_fallback.swift $(BUILD_DIR)/Build/Products/$(CONFIG)/$(PROJECT_NAME).app \
 		GitStreak/Assets.xcassets/AppIcon.appiconset GitStreakWidget/Assets.xcassets/AppIcon.appiconset
-	"$(ICTOOL)" GitStreak/AppIcon.icon --export-image --output-file images/app-icon.png \
+	"$(ICTOOL)" GitStreak/AppIcon.icon --export-image --output-file $(BUILD_DIR)/app-icon.png \
 		--platform macOS --rendition Default --width 256 --height 256 --scale 2
+	cwebp -quiet -near_lossless 60 -z 9 -metadata icc $(BUILD_DIR)/app-icon.png -o images/app-icon.webp
 
 # Package DMG installer and Sparkle ZIP release artifacts
 release:

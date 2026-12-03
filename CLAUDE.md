@@ -12,7 +12,8 @@ Native macOS app + WidgetKit extension that shows a user's GitHub contribution g
 - Swift 6.0 with strict concurrency, SwiftUI, WidgetKit, Security (Keychain), Sparkle 2.6
 - GitHub GraphQL API v4; OAuth device flow (client ID in `OAuthService.swift`) or a personal access token
 - XcodeGen (`project.yml` is the source of truth, so don't hand-edit `.xcodeproj`), Make, `create-dmg`
-- App icon: `GitStreak/AppIcon.icon` (Icon Composer), used by the app and the widget. Xcode 26+ builds it (Liquid Glass, plus `AppIcon.icns` for macOS 14/15). Xcode 16 can't read `.icon`, so both `Assets.xcassets/AppIcon.appiconset` folders hold a PNG fallback of the same name, which it uses instead (verified on Xcode 16.0 and 16.4). After changing the `.icon`, run `make icons` (Xcode 26+): it regenerates the fallback and `images/app-icon.png` (README).
+- App icon: `GitStreak/AppIcon.icon` (Icon Composer), used by the app and the widget. Xcode 26+ builds it (Liquid Glass, plus `AppIcon.icns` for macOS 14/15). Xcode 16 can't read `.icon`, so both `Assets.xcassets/AppIcon.appiconset` folders hold a PNG fallback of the same name, which it uses instead (verified on Xcode 16.0 and 16.4). After changing the `.icon`, run `make icons` (Xcode 26+): it regenerates the fallback and `images/app-icon.webp` (README).
+- README images (`images/*.webp`) are near-lossless WebP with their Display P3 profile kept: `cwebp -near_lossless 60 -z 9 -metadata icc in.png -o out.webp`. Without `-metadata icc` the colors shift; lossy WebP adds visible color fringes.
 - Ad-hoc signed (`CODE_SIGN_IDENTITY="-"`), distributed via GitHub Releases + Sparkle appcast
 
 ## Layout
